@@ -19,7 +19,7 @@ namespace Lvl2_Task5
             public Form1()
             {
                 InitializeComponent();
-                InitializeCustomInput();
+                InitializeCustomInput(); // скрываем панель ввода при запуске
             }
 
             private void InitializeCustomInput()
@@ -62,6 +62,7 @@ namespace Lvl2_Task5
                 {
                     int[] tempArray = new int[5];
 
+                    // проверяем все поля и преобразуем числа
                     if (!int.TryParse(txtCustom1.Text, out tempArray[0]) ||
                         !int.TryParse(txtCustom2.Text, out tempArray[1]) ||
                         !int.TryParse(txtCustom3.Text, out tempArray[2]) ||
@@ -73,7 +74,7 @@ namespace Lvl2_Task5
                         return;
                     }
 
-                    array = tempArray;
+                    array = tempArray; // сохраняем в основной массив
                     DisplayArray(array, listBoxOriginal);
                     btnShift.Enabled = true;
                     btnReset.Enabled = true;
@@ -95,15 +96,15 @@ namespace Lvl2_Task5
 
             private void btnShift_Click(object sender, EventArgs e)
             {
-                if (array != null && array.Length > 0)
+                if (array != null && array.Length > 0) // проверяем, что массив существует
                 {
-                    int lastElement = array[array.Length - 1];
+                    int lastElement = array[array.Length - 1]; // сохраняем последний элемент1
 
-                    for (int i = array.Length - 1; i > 0; i--)
+                    for (int i = array.Length - 1; i > 0; i--) // сдвигаем все элементы в право на 1 позицию
                     {
                         array[i] = array[i - 1];
                     }
-                    array[0] = lastElement;
+                    array[0] = lastElement; // последний элемент в начало
 
                     DisplayArray(array, listBoxResult);
                     lblResult.Text = "Массив после сдвига вправо:";
@@ -125,9 +126,9 @@ namespace Lvl2_Task5
             private void DisplayArray(int[] arr, ListBox listBox)
             {
                 listBox.Items.Clear();
-                for (int i = 0; i < arr.Length; i++)
+                for (int i = 0; i < arr.Length; i++) // проходим по массиву
                 {
-                    listBox.Items.Add($"array[{i}] = {arr[i]}");
+                    listBox.Items.Add($"array[{i}] = {arr[i]}"); // добавляем каждый элемент
                 }
             }
         }
