@@ -44,10 +44,12 @@ namespace Lvl2_Task5
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-
+            
+            // панель ввода своего массива
             private void btnCustomArray_Click(object sender, EventArgs e)
             {
                 panelCustomInput.Visible = true;
+                // очищаем поля ввода
                 txtCustom1.Clear();
                 txtCustom2.Clear();
                 txtCustom3.Clear();
@@ -55,12 +57,12 @@ namespace Lvl2_Task5
                 txtCustom5.Clear();
                 lblStatus.Text = "Введите 5 чисел в поля ниже";
             }
-
+            // подтверждение ввода своего массива
             private void btnSubmitCustom_Click(object sender, EventArgs e)
             {
                 try
                 {
-                    int[] tempArray = new int[5];
+                    int[] tempArray = new int[5]; // временный массив
 
                     // проверяем все поля и преобразуем числа
                     if (!int.TryParse(txtCustom1.Text, out tempArray[0]) ||
@@ -113,7 +115,7 @@ namespace Lvl2_Task5
 
             private void btnReset_Click(object sender, EventArgs e)
             {
-                array = null;
+                array = null; // обнуляем массив
                 listBoxOriginal.Items.Clear();
                 listBoxResult.Items.Clear();
                 btnShift.Enabled = false;
